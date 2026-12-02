@@ -1,18 +1,25 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Atendimento</title>
+<title>Atendimento WhatsApp</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: linear-gradient(135deg, #0f2027, #2c5364);
   color: white;
   text-align: center;
   padding: 20px;
+  margin: 0;
+  min-height: 100vh;
 }
 
 .box {
@@ -20,7 +27,8 @@ body {
   padding: 25px;
   border-radius: 20px;
   max-width: 500px;
-  margin: auto;
+  width: 100%;
+  margin: 30px auto;
 }
 
 .titulo {
@@ -29,28 +37,69 @@ body {
   border-radius: 12px;
   font-size: 20px;
   font-weight: bold;
+  line-height: 1.4;
 }
 
 #produto {
-  margin: 15px 0;
-  font-size: 16px;
+  margin: 20px 0;
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .botoes {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   margin-top: 20px;
 }
 
 .botao {
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
   background: #25D366;
-  padding: 18px;
+  padding: 16px 12px;
   border-radius: 12px;
   text-decoration: none;
   color: white;
   font-size: 18px;
   font-weight: bold;
+}
+
+.botao:hover {
+  background: #1ebe5d;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+
+  .box {
+    padding: 20px;
+    margin: 20px auto;
+  }
+
+  .titulo {
+    font-size: 22px;
+    padding: 18px 12px;
+  }
+
+  #produto {
+    font-size: 19px;
+  }
+
+  .botoes {
+    gap: 10px;
+  }
+
+  .botao {
+    font-size: 20px;
+    min-height: 65px;
+    padding: 16px 8px;
+  }
 }
 </style>
 </head>
@@ -59,37 +108,42 @@ body {
 
 <div class="box">
 
-<div class="titulo">Fale com um de nossos vendedores</div>
+  <div class="titulo">
+    Fale com um de nossos vendedores
+  </div>
 
-<p id="produto"></p>
+  <p id="produto"></p>
 
-<div class="botoes">
-  <a id="Arthur" class="botao" href="#">Arthur</a>
-  <a id="Bruna" class="botao" href="#">Bruna</a>
-</div>
+  <div class="botoes">
+    <a id="arthur" class="botao" href="#">Arthur</a>
+    <a id="bruna" class="botao" href="#">Bruna</a>
+  </div>
 
 </div>
 
 <script>
 const params = new URLSearchParams(window.location.search);
 
-const produto = params.get('produto') || 'um produto';
-const codigo = params.get('codigo') || 'sem código';
+const produto = params.get("produto") || "um produto";
+const codigo = params.get("codigo") || "sem código";
 
 document.getElementById("produto").innerText =
-"Produto: " + produto + " | Código: " + codigo;
+  "Produto: " + produto + "\nCódigo: " + codigo;
 
 const mensagem =
 `Olá! Vim do Google e quero esse produto:
 Produto: ${produto}
 Código: ${codigo}`;
 
-document.getElementById("Arthur").href =
-"https://wa.me/5566992505755?text=" + encodeURIComponent(mensagem);
+const textoWhatsApp = encodeURIComponent(mensagem);
 
-document.getElementById("Bruna").href =
-"https://wa.me/5566984426563?text=" + encodeURIComponent(mensagem);
+document.getElementById("arthur").href =
+  "https://wa.me/5566992505755?text=" + textoWhatsApp;
 
+document.getElementById("bruna").href =
+  "https://wa.me/5566984426563?text=" + textoWhatsApp;
+</script>
 
 </body>
 </html>
+

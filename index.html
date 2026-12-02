@@ -31,6 +31,14 @@ body {
   margin: 30px auto;
 }
 
+#produto {
+  margin: 0 0 20px;
+  font-size: 19px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
 .titulo {
   background: #25D366;
   padding: 18px;
@@ -38,13 +46,6 @@ body {
   font-size: 20px;
   font-weight: bold;
   line-height: 1.4;
-}
-
-#produto {
-  margin: 20px 0;
-  font-size: 18px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
 }
 
 .botoes {
@@ -82,13 +83,13 @@ body {
     margin: 20px auto;
   }
 
+  #produto {
+    font-size: 20px;
+  }
+
   .titulo {
     font-size: 22px;
     padding: 18px 12px;
-  }
-
-  #produto {
-    font-size: 19px;
   }
 
   .botoes {
@@ -108,11 +109,11 @@ body {
 
 <div class="box">
 
+  <p id="produto"></p>
+
   <div class="titulo">
     Fale com um de nossos vendedores
   </div>
-
-  <p id="produto"></p>
 
   <div class="botoes">
     <a id="arthur" class="botao" href="#">Arthur</a>
@@ -146,4 +147,3 @@ document.getElementById("bruna").href =
 
 </body>
 </html>
-
